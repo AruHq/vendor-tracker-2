@@ -2,12 +2,13 @@
 
 import { useState, useEffect } from 'react';
 import { withAuthenticator } from '@aws-amplify/ui-react';
+import type { WithAuthenticatorProps } from '@aws-amplify/ui-react';
 import '@aws-amplify/ui-react/styles.css';
 import { getVendors, createVendor, deleteVendor, updateVendor } from '@/lib/api';
 import { Vendor } from '@/types/vendor';
 
 // withAuthenticator injects `signOut` and `user` as props automatically
-function Home({ signOut, user }: { signOut?: () => void; user?: any }) {
+function Home({ signOut, user }: WithAuthenticatorProps) {
   const [vendors, setVendors] = useState<Vendor[]>([]);
   const [form, setForm] = useState({ name: '', category: '', contactEmail: '' });
   const [loading, setLoading] = useState(false);
